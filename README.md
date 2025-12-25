@@ -29,18 +29,21 @@ This project follows a clean feature-based structure for better scalability and 
 
 ```text
 app/src/main/java/com/example/smarttodo
-├── data                 # Data layer handling local storage and repositories
-│   ├── local            # Room database, DAOs, and entities
-│   ├── model            # Data models used across the app
+├── data                 # Data layer (Repository Impl, Data Sources)
+│   ├── local            # Room database, DAOs
 │   ├── preference       # DataStore preference management
-│   └── repository       # Repositories exposing data to the UI layer
-├── ui                   # UI layer containing Screens and ViewModels
+│   └── repository       # Repository implementations
+├── domain               # Domain layer (Business Logic)
+│   ├── model            # Domain Entities (Task)
+│   ├── repository       # Repository Interfaces
+│   └── usecase          # Use Cases containing business rules
+├── ui                   # Presentation layer (MVVM)
 │   ├── navigation       # Navigation graph and destination definitions
 │   ├── onboarding       # Onboarding screens and logic
 │   ├── task             # Task management screens (List, Add, Edit)
 │   └── theme            # Material 3 theme, shapes, and typography configuration
 ├── MainActivity.kt      # Application entry point
-└── SmartToDoApplication.kt # Application class / Hilt setup
+└── SmartToDoApplication.kt # Application class / Dependency Injection container
 ```
 
 ## 🚀 Setup & Installation

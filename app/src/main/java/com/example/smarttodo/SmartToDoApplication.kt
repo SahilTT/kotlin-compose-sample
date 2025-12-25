@@ -3,9 +3,10 @@ package com.example.smarttodo
 import android.app.Application
 import android.content.Context
 import androidx.room.Room
-import com.example.smarttodo.data.local.TaskDatabase
-import com.example.smarttodo.data.preference.UserPreferences
-import com.example.smarttodo.data.repository.TaskRepository
+
+import com.example.smarttodo.data.repository.TaskRepositoryImpl
+import com.example.smarttodo.domain.repository.TaskRepository
+import com.example.smarttodo.domain.usecase.*
 
 class SmartToDoApplication : Application() {
     lateinit var container: AppContainer
@@ -25,9 +26,16 @@ class AppContainer(private val context: Context) {
         ).build()
     }
 
-    val taskRepository by lazy {
-        TaskRepository(database.taskDao())
+    val taskRepository: TaskRepository by lazy {
+        TaskRepositoryImpl(database.taskDao())
     }
+
+    val getTasksUseCase by lazy { GetTasksUseCase(taskRepository) }
+    val getTaskUseCase by lazy { GetTaskUseCase(taskRepository) }
+    val addTaskUseCase by lazy { AddTaskUseCase(taskRepository) }
+    val updateTaskUseCase by lazy { UpdateTaskUseCase(taskRepository) }
+    val deleteTaskUseCase by lazy { DeleteTaskUseCase(taskRepository) }
+    val toggleTaskCompletionUseCase by lazy { ToggleTaskCompletionUseCase(taskRepository) }
 
     val userPreferences by lazy {
         UserPreferences(context)

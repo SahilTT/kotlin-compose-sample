@@ -1,4 +1,4 @@
-package com.example.smarttodo.data.model
+package com.example.smarttodo.domain.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
